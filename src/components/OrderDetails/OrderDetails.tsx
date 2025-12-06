@@ -1,5 +1,5 @@
 import React from "react";
-import { OrderItemType } from "../../App";
+import type {OrderItemType} from "../../App";
 import OrderItem from "../OrderItem/OrderItem";
 
 interface Props {

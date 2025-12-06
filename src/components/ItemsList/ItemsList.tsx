@@ -1,5 +1,5 @@
 import React from "react";
-import { MenuItemType } from "../../App";
+import type {MenuItemType} from "../../App";
 import MenuItem from "../MenuItem/MenuItem";
 
 interface Props {
