@@ -1,5 +1,7 @@
 import React from "react";
-import type {MenuItemType} from "../../App";
+import type { MenuItemType } from "../../App";
+import '../../App.css';
+
 import MenuItem from "../MenuItem/MenuItem";
 
 interface Props {
@@ -8,18 +10,30 @@ interface Props {
 }
 
 const ItemsList: React.FC<Props> = ({ menu, onAdd }) => {
+    const foodNames = ["Hamburger", "Cheeseburger", "Fries"];
+
     return (
-        <div className={"item-list"}>
+        <div className="item-list">
             <h3>Add items:</h3>
 
             {menu.map((item) => {
+                const isFood = foodNames.includes(item.name);
+
                 return (
-                    <MenuItem
-                        key={item.name}
-                        name={item.name}
-                        price={item.price}
-                        onAdd={onAdd}
-                    />
+                    <div key={item.name} className="d-flex align-items-center mb-2">
+
+                        <span className="me-2">
+                            {isFood && <i className="bi bi-utensils"></i>}
+                            {!isFood && <i className="bi bi-cup-hot"></i>}
+                        </span>
+
+
+                        <MenuItem
+                            name={item.name}
+                            price={item.price}
+                            onAdd={onAdd}
+                        />
+                    </div>
                 );
             })}
         </div>

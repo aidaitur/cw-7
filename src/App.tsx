@@ -1,14 +1,17 @@
 import React, { useState } from "react";
 import ItemsList from "./components/ItemsList/ItemsList";
 import OrderDetails from "./components/OrderDetails/OrderDetails";
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
-interface OrderItem {
+
+
+export interface OrderItem {
     name: string;
     price: number;
     count: number;
 }
 
-interface MenuItem {
+export interface MenuItemType {
     name: string;
     price: number;
 }
@@ -16,7 +19,7 @@ interface MenuItem {
 const App: React.FC = () => {
     const [order, setOrder] = useState<OrderItem[]>([]);
 
-    const menu: MenuItem[] = [
+    const menu: MenuItemType[] = [
         { name: "Hamburger", price: 80 },
         { name: "Cheeseburger", price: 90 },
         { name: "Fries", price: 45 },
