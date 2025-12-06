@@ -13,16 +13,11 @@ const MenuItem: React.FC<Props> = ({ name, price, onAdd }) => {
 
     return (
         <div
-            style={{
-                border: "1px solid gray",
-                borderRadius: "10px",
-                padding: "10px",
-                marginBottom: "10px",
-            }}
+          className={"menu-item"}
         >
             <p>{name}</p>
             <p>Price: {price} KGS</p>
-            <button onClick={handleAdd}>Добавить</button>
+            <button onClick={handleAdd}>Add</button>
         </div>
     );
 };
