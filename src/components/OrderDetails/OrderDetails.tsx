@@ -1,9 +1,10 @@
 import React from "react";
-import type {OrderItemType} from "../../App";
-import OrderItem from "../OrderItem/OrderItem";
+import type { OrderItem } from "../../App";
+
+import OrderItemComponent from "../OrderItem/OrderItem";
 
 interface Props {
-    items: OrderItemType[];
+    items: OrderItem[];
     total: number;
     onRemove: (name: string) => void;
 }
@@ -25,7 +26,7 @@ const OrderDetails: React.FC<Props> = ({ items, total, onRemove }) => {
 
             {items.map((item) => {
                 return (
-                    <OrderItem
+                    <OrderItemComponent
                         key={item.name}
                         name={item.name}
                         count={item.count}
